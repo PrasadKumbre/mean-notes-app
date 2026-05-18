@@ -1,0 +1,56 @@
+<div
+    style="max-width:540px; margin:0 auto; background:white; border-radius:16px; box-shadow:0 4px 24px rgba(0,0,0,0.08); padding:2rem;">
+
+    <h2 style="margin:0 0 1.5rem; font-size:1.4rem; font-weight:700; color:#2d3748;">
+        📝 Add New Note
+    </h2>
+
+    <div *ngIf="error"
+        style="background:#fff0f0; border-left:4px solid #e53e3e; padding:1rem; border-radius:8px; color:#c53030; margin-bottom:1.25rem; font-size:0.9rem;">
+        ⚠️ {{ error }}
+    </div>
+
+    <div style="margin-bottom:1.25rem;">
+        <label style="display:block; margin-bottom:6px; font-size:0.85rem; font-weight:600; color:#4a5568;">Title
+            *</label>
+        <input [(ngModel)]="note.title" name="title" placeholder="Enter note title..."
+            style="width:100%; padding:10px 14px; border:1.5px solid #e2e8f0; border-radius:10px; font-size:0.95rem; outline:none; box-sizing:border-box; transition:border 0.2s;"
+            onfocus="this.style.borderColor='#667eea'" onblur="this.style.borderColor='#e2e8f0'" />
+    </div>
+
+    <div style="margin-bottom:1.25rem;">
+        <label style="display:block; margin-bottom:6px; font-size:0.85rem; font-weight:600; color:#4a5568;">Description
+            *</label>
+        <textarea [(ngModel)]="note.description" name="description" rows="4" placeholder="Write your note here..."
+            style="width:100%; padding:10px 14px; border:1.5px solid #e2e8f0; border-radius:10px; font-size:0.95rem; outline:none; resize:vertical; box-sizing:border-box; font-family:inherit; transition:border 0.2s;"
+            onfocus="this.style.borderColor='#667eea'" onblur="this.style.borderColor='#e2e8f0'"></textarea>
+    </div>
+
+    <div style="margin-bottom:1.25rem;">
+        <label
+            style="display:block; margin-bottom:6px; font-size:0.85rem; font-weight:600; color:#4a5568;">Category</label>
+        <select [(ngModel)]="note.category" name="category"
+            style="width:100%; padding:10px 14px; border:1.5px solid #e2e8f0; border-radius:10px; font-size:0.95rem; outline:none; background:white; box-sizing:border-box;">
+            <option>General</option>
+            <option>Work</option>
+            <option>Personal</option>
+            <option>Ideas</option>
+        </select>
+    </div>
+
+    <div style="margin-bottom:1.75rem; display:flex; align-items:center; gap:10px;">
+        <input type="checkbox" [(ngModel)]="note.isPinned" name="isPinned" id="isPinned"
+            style="width:18px; height:18px; accent-color:#667eea; cursor:pointer;" />
+        <label for="isPinned" style="font-size:0.9rem; color:#4a5568; cursor:pointer;">📌 Pin this note</label>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:1rem;">
+        <button (click)="onSubmit()" [disabled]="submitting"
+            style="background:linear-gradient(135deg,#667eea,#764ba2); color:white; padding:11px 28px; border:none; border-radius:25px; font-size:0.95rem; font-weight:600; cursor:pointer; box-shadow:0 3px 10px rgba(102,126,234,0.4); opacity:1; transition:opacity 0.2s;"
+            [style.opacity]="submitting ? '0.7' : '1'">
+            {{ submitting ? '⏳ Saving...' : '💾 Save Note' }}
+        </button>
+        <a routerLink="/" style="color:#718096; text-decoration:none; font-size:0.9rem;">Cancel</a>
+    </div>
+
+</div>

@@ -1,0 +1,85 @@
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+    <h2 style="margin:0; font-size:1.5rem; font-weight:700; color:#2d3748;">All Notes</h2>
+    <a routerLink="/add"
+        style="background:linear-gradient(135deg,#667eea,#764ba2); color:white; padding:10px 20px; border-radius:25px; text-decoration:none; font-size:0.9rem; font-weight:500; box-shadow:0 3px 10px rgba(102,126,234,0.4);">
+        + Add Note
+    </a>
+</div>
+
+<div *ngIf="loading"
+    style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:4rem;">
+    <div
+        style="width:48px; height:48px; border:5px solid #f0f0f0; border-top-color:#667eea; border-radius:50%; animation:spin 0.8s linear infinite;">
+    </div>
+    <p style="margin-top:1rem; color:#888; font-size:0.95rem;">Loading notes...</p>
+</div>
+
+<style>
+    @keyframes spin {
+        to {
+            transform: rotate(360deg);
+        }
+    }
+</style>
+
+<div *ngIf="error"
+    style="background:#fff0f0; border-left:4px solid #e53e3e; padding:1rem 1.25rem; border-radius:8px; color:#c53030; margin-bottom:1rem;">
+    ⚠️ {{ error }}
+</div>
+
+<div *ngIf="!loading && notes.length === 0"
+    style="text-align:center; padding:4rem; background:white; border-radius:16px; border:2px dashed #e2e8f0;">
+    <div style="font-size:3rem; margin-bottom:1rem;">📭</div>
+    <p style="color:#888; font-size:1rem; margin-bottom:1rem;">No notes yet. Create your first one!</p>
+    <a routerLink="/add"
+        style="background:linear-gradient(135deg,#667eea,#764ba2); color:white; padding:10px 24px; border-radius:25px; text-decoration:none; font-size:0.9rem;">
+        + Add Note
+    </a>
+</div>
+
+<div *ngIf="!loading && notes.length > 0"
+    style="display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:1.25rem;">
+
+    <div *ngFor="let note of notes"
+        style="background:white; border-radius:16px; box-shadow:0 4px 16px rgba(0,0,0,0.07); padding:1.25rem; display:flex; flex-direction:column; justify-content:space-between; border:1.5px solid #f0f0f8; transition:transform 0.2s, box-shadow 0.2s;"
+        onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 8px 24px rgba(102,126,234,0.15)'"
+        onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 16px rgba(0,0,0,0.07)'">
+
+        <div>
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.75rem;">
+                <span
+                    style="background:#ede9fe; color:#6d28d9; padding:4px 12px; border-radius:20px; font-size:0.75rem; font-weight:600;">
+                    {{ note.category }}
+                </span>
+                <span *ngIf="note.isPinned" style="font-size:1rem;" title="Pinned">📌</span>
+            </div>
+
+            <h3 style="margin:0 0 0.5rem; font-size:1rem; font-weight:700; color:#2d3748; line-height:1.4;">
+                {{ note.title }}
+            </h3>
+
+            <p
+                style="margin:0 0 1rem; font-size:0.88rem; color:#718096; line-height:1.6; word-break:break-word; white-space:pre-wrap;">
+                {{ note.description }}
+            </p>
+        </div>
+
+        <div>
+            <p style="margin:0 0 0.75rem; font-size:0.75rem; color:#a0aec0;">
+                🕒 {{ note.createdAt | date:'mediumDate' }}
+            </p>
+
+            <div style="display:flex; gap:8px;">
+                <a [routerLink]="['/edit', note._id]"
+                    style="flex:1; text-align:center; background:linear-gradient(135deg,#667eea,#764ba2); color:white; padding:8px; border-radius:20px; text-decoration:none; font-size:0.82rem; font-weight:500;">
+                    ✏️ Edit
+                </a>
+                <button (click)="deleteNote(note._id!)"
+                    style="flex:1; background:#fff0f0; color:#e53e3e; padding:8px; border-radius:20px; border:1.5px solid #fed7d7; cursor:pointer; font-size:0.82rem; font-weight:500;">
+                    🗑️ Delete
+                </button>
+            </div>
+        </div>
+
+    </div>
+</div>

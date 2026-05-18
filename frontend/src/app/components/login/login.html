@@ -1,0 +1,40 @@
+<div
+    style="min-height:100vh; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,#667eea,#764ba2);">
+
+    <div
+        style="background:white; border-radius:20px; padding:2.5rem; width:100%; max-width:400px; box-shadow:0 20px 60px rgba(0,0,0,0.2);">
+
+        <div style="text-align:center; margin-bottom:2rem;">
+            <div style="font-size:2.5rem; margin-bottom:0.5rem;">📝</div>
+            <h2 style="margin:0; font-size:1.5rem; font-weight:700; color:#2d3748;">Notes App</h2>
+            <p style="margin:6px 0 0; color:#718096; font-size:0.9rem;">Sign in to continue</p>
+        </div>
+
+        <div *ngIf="error"
+            style="background:#fff0f0; border-left:4px solid #e53e3e; padding:0.75rem 1rem; border-radius:8px; color:#c53030; margin-bottom:1.25rem; font-size:0.88rem;">
+            ⚠️ {{ error }}
+        </div>
+
+        <div style="margin-bottom:1.25rem;">
+            <label
+                style="display:block; margin-bottom:6px; font-size:0.85rem; font-weight:600; color:#4a5568;">Username</label>
+            <input [(ngModel)]="username" name="username" placeholder="Enter username"
+                style="width:100%; padding:11px 14px; border:1.5px solid #e2e8f0; border-radius:10px; font-size:0.95rem; outline:none; box-sizing:border-box;"
+                onfocus="this.style.borderColor='#667eea'" onblur="this.style.borderColor='#e2e8f0'" />
+        </div>
+
+        <div style="margin-bottom:1.75rem;">
+            <label
+                style="display:block; margin-bottom:6px; font-size:0.85rem; font-weight:600; color:#4a5568;">Password</label>
+            <input [(ngModel)]="password" name="password" type="password" placeholder="Enter password"
+                style="width:100%; padding:11px 14px; border:1.5px solid #e2e8f0; border-radius:10px; font-size:0.95rem; outline:none; box-sizing:border-box;"
+                onfocus="this.style.borderColor='#667eea'" onblur="this.style.borderColor='#e2e8f0'" />
+        </div>
+
+        <button (click)="onSubmit()" [disabled]="loading"
+            style="width:100%; padding:12px; background:linear-gradient(135deg,#667eea,#764ba2); color:white; border:none; border-radius:10px; font-size:1rem; font-weight:600; cursor:pointer;"
+            [style.opacity]="loading ? '0.7' : '1'">
+            {{ loading ? 'Signing in...' : 'Sign In' }}
+        </button>
+    </div>
+</div>
